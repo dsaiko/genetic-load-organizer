@@ -1,0 +1,20 @@
+{
+  "name": "genetic-load-organizer-web",
+  "version": "1.0.0",
+  "description": "Genetic Load Organizer - truck load optimisation by a genetic algorithm (web, TypeScript + Canvas)",
+  "license": "GPL-3.0-or-later",
+  "author": "Dusan Saiko",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "verify": "tsx scripts/verify.ts"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

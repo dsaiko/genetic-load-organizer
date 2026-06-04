@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genetic Load Organizer — rozložení nákladu genetickým algoritmem</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <h1>Genetic Load Organizer</h1>
+        <span class="subtitle">rozložení nákladu na korbě · genetický algoritmus · TypeScript + Canvas</span>
+      </header>
+
+      <main id="stage">
+        <div id="truck-wrap">
+          <canvas id="truck"></canvas>
+        </div>
+
+        <aside id="panel">
+          <label class="field">
+            <span>Vozidlo</span>
+            <select id="truck-select"></select>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Délka (mm)</span>
+              <input id="sizeX" type="number" min="1000" step="50" value="13450" />
+            </label>
+            <label class="field">
+              <span>Šířka (mm)</span>
+              <input id="sizeY" type="number" min="1000" step="50" value="2450" />
+            </label>
+            <label class="field">
+              <span>Nosnost (kg)</span>
+              <input id="tonnage" type="number" min="100" step="100" value="24000" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Engine</span>
+            <select id="engine-select"></select>
+          </label>
+
+          <label class="field">
+            <span>Náklad (přednastavený výběr)</span>
+            <select id="scenario-select"></select>
+          </label>
+
+          <details class="advanced">
+            <summary>Parametry algoritmu</summary>
+            <div class="field-row">
+              <label class="field">
+                <span>Populace</span>
+                <input id="population" type="number" min="2" step="1" value="10" />
+              </label>
+              <label class="field">
+                <span>Růst (%/gen)</span>
+                <input id="growth" type="number" min="0" max="50" step="1" value="0" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>Stabilní gen. (stop)</span>
+                <input id="stable" type="number" min="1" step="1" value="15" />
+              </label>
+              <label class="field">
+                <span>Krok posunu (mm)</span>
+                <input id="step" type="number" min="10" step="10" value="150" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>Hloubka optimalizace</span>
+                <input id="depth" type="number" min="0" max="3" step="1" value="1" />
+              </label>
+              <label class="field">
+                <span>Pokusy o umístění</span>
+                <input id="randloop" type="number" min="1" max="10" step="1" value="2" />
+              </label>
+            </div>
+          </details>
+
+          <div class="boxlist-head">
+            <span id="boxlist-count">Bedny</span>
+            <span class="boxlist-actions">
+              <button id="select-all" type="button">vše</button>
+              <button id="select-none" type="button">nic</button>
+            </span>
+          </div>
+          <div id="box-list"></div>
+
+          <div class="buttons">
+            <button id="start" class="primary">Start</button>
+            <button id="pause" disabled>Pauza</button>
+          </div>
+
+          <div class="exports">
+            <button id="export-png">Export PNG</button>
+            <button id="export-json">Export rozložení</button>
+          </div>
+        </aside>
+      </main>
+
+      <footer id="status">Připraveno</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
